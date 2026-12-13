@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapcadence: Auto Clicker cho Android</title>
+<meta name="description" content="Tapcadence là công cụ tự động hoá thao tác chạm trên Android do bạn điều khiển. Đặt các điểm trên màn hình, chọn nhịp rồi bấm chạy. Không quảng cáo, không tài khoản.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07061a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f4ff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://luanitvn.github.io/tapcadence-site/vi/">
+<link rel="alternate" hreflang="en" href="https://luanitvn.github.io/tapcadence-site/">
+<link rel="alternate" hreflang="vi" href="https://luanitvn.github.io/tapcadence-site/vi/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Tapcadence">
+<meta property="og:title" content="Tapcadence: Auto Clicker cho Android">
+<meta property="og:description" content="Tự động chạm, vuốt và vẽ đường như bạn đặt, theo nhịp bạn chọn. Không quảng cáo, không tài khoản, kịch bản ở trên điện thoại.">
+<meta property="og:url" content="https://luanitvn.github.io/tapcadence-site/vi/">
+<meta property="og:image" content="https://luanitvn.github.io/tapcadence-site/assets/img/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/unbounded.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../assets/tokens.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua, tới nội dung</a>
+<div class="sky" aria-hidden="true"><canvas></canvas></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Tapcadence, trang chủ">
+      <img src="../assets/img/app-icon.svg" width="32" height="32" alt="">
+      <span>Tapcadence</span>
+    </a>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="#how">Cách hoạt động</a>
+      <a href="#features">Tính năng</a>
+      <a href="#screens">Ảnh màn hình</a>
+      <a href="privacy.html">Quyền riêng tư</a>
+      <a class="keep" href="support.html">Hỗ trợ</a>
+      <a class="lang" href="../" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ Hero ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="reveal">
+          <p class="eyebrow">Tự động chạm trên Android</p>
+          <h1 id="hero-title" class="display">Chạm <em>theo nhịp.</em></h1>
+          <p class="lede">Đặt các điểm phát sáng trên màn hình, chỉnh nhịp rồi bấm chạy. Tapcadence lặp lại các thao tác chạm, vuốt và đường vẽ bạn đã đặt, theo nhịp bạn chọn, cho tới khi bạn dừng.</p>
+          <div class="actions">
+            <a class="btn btn-primary" data-play-css href="#closing">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+              Sắp có trên Google Play
+            </a>
+            <a class="btn btn-glass" href="#how">Xem cách hoạt động</a>
+          </div>
+          <ul class="chips">
+            <li>Miễn phí &middot; Không quảng cáo</li>
+            <li>Không tài khoản</li>
+            <li>Dữ liệu trên máy</li>
+            <li>7 ngôn ngữ</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage reveal" data-play-css aria-hidden="true">
+          <div class="hero-orbit-box">
+            <svg class="hero-orbit-svg" viewBox="0 0 360 360">
+              <circle class="orbit-ring-outer" cx="180" cy="180" r="160"/>
+              <g class="hero-spin-outer">
+                <circle class="orbit-ring-mid" cx="180" cy="180" r="122"/>
+              </g>
+              <g class="hero-spin-mid">
+                <circle class="orbit-ring-inner" cx="180" cy="180" r="82" stroke-dasharray="14 10"/>
+              </g>
+              <g class="hero-comet-arm">
+                <path d="M 110 36 A 160 160 0 0 1 180 20" fill="none" stroke="var(--pink)" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+                <circle cx="180" cy="20" r="9" fill="var(--pink)"/>
+                <circle cx="180" cy="20" r="3.5" fill="var(--planet-hi)"/>
+              </g>
+            </svg>
+            <div class="hero-pill">
+              <span class="status-dot"></span>
+              <span>Đang chạy &middot; 500 ms &middot; 20&times;</span>
+            </div>
+            <div class="hero-planet">
+              <span class="hero-planet-num">1</span>
+            </div>
+            <div class="hero-sat sat-2">2</div>
+            <div class="hero-sat sat-3">3</div>
+          </div>
+
+          <div class="hero-dock">
+            <span class="dock-ic active">
+              <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="11" cy="11" rx="9" ry="4.5" transform="rotate(-20 11 11)"/><circle cx="11" cy="11" r="2.8" fill="currentColor"/></svg>
+            </span>
+            <span class="dock-ic">
+              <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="14" height="16" rx="3"/><path d="M8 8h6M8 12h6"/></svg>
+            </span>
+            <span class="dock-sphere">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+            <span class="dock-ic">
+              <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="12" r="7"/><path d="M11 8v4l3 2"/></svg>
+            </span>
+            <span class="dock-ic">
+              <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h14M4 15h14"/><circle cx="8" cy="7" r="2.2"/><circle cx="14" cy="15" r="2.2"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Năm mẫu bắt đầu nhanh ============ -->
+  <section class="templates-band" id="templates" aria-labelledby="templates-title">
+    <div class="wrap">
+      <div class="center">
+        <h2 id="templates-title" class="eyebrow centered" style="margin-bottom:0">Năm mẫu để bắt đầu nhanh</h2>
+      </div>
+      <ul class="tmpl-row">
+        <li class="now">
+          <span class="tmpl-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8" stroke-opacity=".45" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
+          </span>
+          <span class="tmpl-name">Một điểm</span>
+          <span class="tmpl-desc">Lặp một lần chạm</span>
+        </li>
+        <li>
+          <span class="tmpl-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 16l6-8 6 6" stroke-opacity=".55" stroke-dasharray="2.5 2.5"/><circle cx="6" cy="16" r="2.5" fill="currentColor"/><circle cx="12" cy="8" r="2.5" fill="currentColor"/><circle cx="18" cy="14" r="2.5" fill="currentColor"/></svg>
+          </span>
+          <span class="tmpl-name">Nhiều điểm</span>
+          <span class="tmpl-desc">Chạm lần lượt</span>
+        </li>
+        <li>
+          <span class="tmpl-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="12" r="6" stroke-opacity=".35"/><circle cx="15.5" cy="12" r="6" stroke-opacity=".35"/><circle cx="8.5" cy="12" r="2.6" fill="currentColor"/><circle cx="15.5" cy="12" r="2.6" fill="currentColor"/></svg>
+          </span>
+          <span class="tmpl-name">Đồng thời</span>
+          <span class="tmpl-desc">Nhiều điểm cùng lúc</span>
+        </li>
+        <li>
+          <span class="tmpl-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><circle cx="12" cy="12" r="6" stroke-opacity=".7"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+          </span>
+          <span class="tmpl-name">Nhấn giữ</span>
+          <span class="tmpl-desc">Giữ rồi thả</span>
+        </li>
+        <li>
+          <span class="tmpl-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 17c3-9 10-9 15-10" stroke-dasharray="3 3"/><circle cx="19" cy="7" r="2.8" fill="var(--pink)" stroke="none"/></svg>
+          </span>
+          <span class="tmpl-name">Vẽ đường</span>
+          <span class="tmpl-desc">Phát lại đường cong</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ Cách hoạt động ============ -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow centered">Cách hoạt động</p>
+        <h2 id="how-title" class="h2">Ba bước, <em>rồi ứng dụng tự chạy.</em></h2>
+        <p class="lede">Chọn một mẫu sẵn có hoặc mở trình chỉnh sửa. Mọi điểm chạm, thời gian chờ và kiểu lặp đều do bạn quyết định.</p>
+      </div>
+      <ol class="steps-grid" data-play-css>
+        <li class="card step-card reveal">
+          <div class="step-visual" aria-hidden="true">
+            <span class="mini-planet">1</span>
+            <span class="mini-planet">2</span>
+            <span class="mini-planet">3</span>
+          </div>
+          <span class="step-num">01</span>
+          <h3 class="h3">Đặt điểm</h3>
+          <p>Kéo các hành tinh có số tới chỗ ngón tay bạn sẽ chạm, vuốt hoặc vẽ đường cong.</p>
+        </li>
+        <li class="card step-card reveal">
+          <div class="step-visual" aria-hidden="true">
+            <div class="cadence-chips">
+              <span class="cadence-chip">120 ms</span>
+              <span class="cadence-chip">&times; 20</span>
+              <span class="cadence-chip hi">Tự nhiên</span>
+            </div>
+          </div>
+          <span class="step-num">02</span>
+          <h3 class="h3">Chọn nhịp</h3>
+          <p>Chọn thời gian nhấn, thời gian chờ giữa các bước, số vòng lặp và mức Humanize.</p>
+        </li>
+        <li class="card step-card reveal">
+          <div class="step-visual" aria-hidden="true">
+            <div class="play-orb-wrap">
+              <span class="play-orb-ring"></span>
+              <span class="play-orb">
+                <svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>
+              </span>
+            </div>
+            <span class="vol-badge">Âm lượng &minus;</span>
+          </div>
+          <span class="step-num">03</span>
+          <h3 class="h3">Nhấn chạy</h3>
+          <p>Thanh điều khiển nổi luôn ở trên cùng. Nhấn Âm lượng &minus; bất cứ lúc nào để tạm dừng, giữ để dừng hẳn.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Khoảnh khắc đặc trưng: Cảnh nhịp chạm ============ -->
+  <section class="cadence-band" id="cadence" aria-labelledby="cadence-title">
+    <div class="wrap">
+      <div class="cadence-stage reveal">
+        <div class="cadence-top">
+          <div>
+            <p class="eyebrow" style="margin-bottom:6px">Nhịp chạm trực quan</p>
+            <h2 id="cadence-title" class="h3" style="margin:0">Quỹ đạo của một kịch bản</h2>
+          </div>
+          <div class="cadence-hud" aria-live="off">
+            <span class="status-dot"></span>
+            <span>Bước <strong class="hud-val" data-cadence-step>02</strong></span>
+            <span class="hud-sep">&middot;</span>
+            <span data-cadence-delay>488 ms</span>
+            <span class="hud-sep">&middot;</span>
+            <span>Vòng <strong class="hud-val" data-cadence-cycle>14/20</strong></span>
+            <span class="hud-sep">&middot;</span>
+            <span>Humanize: Tự nhiên</span>
+          </div>
+          <button type="button" class="cadence-toggle" aria-pressed="false" data-pause-label="Tạm dừng" data-play-label="Chạy tiếp">Tạm dừng</button>
+        </div>
+
+        <div class="cadence-arena" role="img" aria-label="Cảnh nhịp chạm động: bốn điểm chạm có số sáng lên lần lượt theo quỹ đạo cùng vòng sóng, sao chổi hồng di chuyển giữa các điểm và bộ đếm vòng tăng dần.">
+          <svg class="cadence-svg" viewBox="0 0 960 460" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <radialGradient id="tcPlanetCore" cx="38%" cy="34%" r="68%">
+                <stop offset="0" stop-color="var(--planet-hi)"/>
+                <stop offset="0.55" stop-color="var(--cyan)"/>
+                <stop offset="1" stop-color="var(--planet-lo)"/>
+              </radialGradient>
+            </defs>
+            <g class="cadence-orbit-spin">
+              <circle class="cadence-orbit" cx="480" cy="230" r="205"/>
+              <circle class="cadence-orbit" cx="480" cy="230" r="145" stroke-dasharray="4 10"/>
+              <circle class="cadence-orbit" cx="480" cy="230" r="88"/>
+            </g>
+            <path class="cadence-path-bg" d="M 190 275 C 235 125, 365 85, 455 135 C 555 190, 650 95, 760 175 C 835 230, 745 360, 565 345 C 405 332, 155 375, 190 275 Z"/>
+            <polyline class="cadence-trail" points="" fill="none" stroke="var(--pink)" stroke-width="4" stroke-linecap="round" stroke-opacity="0.55"/>
+            <g class="cadence-comet" transform="translate(455 135)">
+              <circle r="13" fill="var(--pink)" fill-opacity="0.24"/>
+              <circle r="6.5" fill="var(--pink)"/>
+              <circle r="2.6" fill="var(--planet-hi)"/>
+            </g>
+
+            <g class="cadence-node" transform="translate(190 275)">
+              <circle class="node-ripple" r="28"/>
+              <circle class="node-ring" r="34"/>
+              <circle class="node-core" r="24"/>
+              <text class="node-num">1</text>
+            </g>
+            <g class="cadence-node active" transform="translate(455 135)">
+              <circle class="node-ripple" r="28"/>
+              <circle class="node-ring" r="34"/>
+              <circle class="node-core" r="24"/>
+              <text class="node-num">2</text>
+            </g>
+            <g class="cadence-node" transform="translate(760 175)">
+              <circle class="node-ripple" r="28"/>
+              <circle class="node-ring" r="34"/>
+              <circle class="node-core" r="24"/>
+              <text class="node-num">3</text>
+            </g>
+            <g class="cadence-node" transform="translate(565 345)">
+              <circle class="node-ripple" r="28"/>
+              <circle class="node-ring" r="34"/>
+              <circle class="node-core" r="24"/>
+              <text class="node-num">4</text>
+            </g>
+          </svg>
+        </div>
+
+        <blockquote class="cadence-quote">
+          <p>Mỗi điểm chạm là một hành tinh. Mỗi nhịp điệu là một quỹ đạo.</p>
+          <cite>Tapcadence &middot; Toạ độ chuẩn hoá theo tỉ lệ màn &middot; &ge; 40 ms giữa mỗi cử chỉ</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Tính năng ============ -->
+  <section class="section" id="features" aria-label="Tính năng của Tapcadence">
+    <div class="wrap">
+      <!-- Tính năng 1: Trình chỉnh sửa -->
+      <div class="show" id="editor">
+        <div class="show-visual phone-wrap reveal">
+          <span class="phone-halo" aria-hidden="true"></span>
+          <div class="phone-frame">
+            <img src="../assets/img/shots/02-editor.webp" width="540" height="960" loading="lazy" alt="Màn hình Trình chỉnh sửa Tapcadence với bản đồ điểm chạm, danh sách bước, lặp lại và Humanize.">
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Trình chỉnh sửa</p>
+          <h2 class="h2">Chạm, vuốt và đường vẽ, <em>từng bước rõ ràng.</em></h2>
+          <p class="lede">Mỗi kịch bản là một danh sách bước: chạm, nhấn giữ, vuốt theo hướng hoặc đường cong bạn tự vẽ bằng ngón tay rồi phát lại.</p>
+          <ul class="points">
+            <li><strong>Tinh chỉnh từng bước</strong> &mdash; đặt thời gian nhấn, thời gian chờ và cách chạy (lần lượt hay cùng lúc) cho từng bước.</li>
+            <li><strong>Lưu theo tỉ lệ màn hình</strong> &mdash; vị trí điểm được chuẩn hoá theo tỉ lệ 0..1 nên gọn gàng trên nhiều cỡ màn.</li>
+            <li><strong>Lặp linh hoạt</strong> &mdash; lặp theo số Vòng, theo Thời gian định sẵn hoặc Liên tục cho tới khi bạn dừng.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tính năng 2: Thanh điều khiển nổi + Âm lượng - -->
+      <div class="show flip" id="overlay">
+        <div class="show-visual reveal">
+          <div class="overlay-mock" role="group" aria-label="Minh hoạ động thanh điều khiển nổi khi kịch bản đang chạy">
+            <div class="overlay-bar">
+              <span class="status-dot" aria-hidden="true"></span>
+              <div class="overlay-bar-meta">
+                <div class="overlay-bar-row">
+                  <span data-ov-status data-running="Đang chạy" data-paused="Tạm dừng">Đang chạy</span>
+                  <span>&middot;</span>
+                  <span>Vòng <span data-ov-cycle>14/20</span></span>
+                </div>
+                <div class="overlay-bar-sub">Còn <span data-ov-time>01:42</span></div>
+                <div class="overlay-progress" aria-hidden="true"><i></i></div>
+              </div>
+              <div class="overlay-btns">
+                <button type="button" class="ov-btn ov-pause" aria-label="Tạm dừng hoặc chạy tiếp minh hoạ" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+                </button>
+                <button type="button" class="ov-btn ov-stop" aria-label="Đặt lại minh hoạ">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="overlay-canvas" aria-hidden="true">
+              <div class="wire-card wire-1"></div>
+              <div class="wire-card wire-2"></div>
+              <div class="wire-card wire-3"></div>
+              <div class="ov-target t1">1<span class="ov-now-pill">ngay</span></div>
+              <div class="ov-target t2 active">2<span class="ov-now-pill">ngay</span></div>
+              <div class="ov-target t3">3<span class="ov-now-pill">ngay</span></div>
+            </div>
+
+            <div class="vol-strip">
+              <span class="vol-key">Âm lượng &minus;</span>
+              <span>Nhấn để tạm dừng &middot; Giữ để dừng</span>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Điều khiển nổi</p>
+          <h2 class="h2">Làm chủ lần chạy <em>trên mọi ứng dụng.</em></h2>
+          <p class="lede">Thanh điều khiển nổi gọn gàng để bắt đầu, tạm dừng và dừng ngay lập tức, hoặc thu nhỏ lại khi bạn cần màn hình thoáng.</p>
+          <ul class="points">
+            <li><strong>Phím cứng dừng tức thì</strong> &mdash; nhấn Âm lượng &minus; để tạm dừng, giữ phím để dừng hẳn; đổi được cả hai trong Cài đặt.</li>
+            <li><strong>Trạng thái rõ ràng</strong> &mdash; nhịp cyan khi đang chạy, màu hổ phách khi tạm dừng và nút vuông đỏ để dừng ngay.</li>
+            <li><strong>Tuỳ chỉnh điểm chạm</strong> &mdash; chọn kiểu Quỹ đạo, Đặc hoặc Vòng cùng cỡ và độ mờ trong Cài đặt.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Tính năng 3: Lịch -->
+      <div class="show" id="schedules">
+        <div class="show-visual reveal">
+          <div class="sched-card" aria-label="Minh hoạ đếm ngược lịch chạy">
+            <div class="sched-dial-wrap">
+              <svg class="sched-dial-svg" viewBox="0 0 180 180" aria-hidden="true">
+                <circle cx="90" cy="90" r="78" fill="none" stroke="var(--violet)" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="4 7"/>
+                <circle cx="90" cy="90" r="68" fill="none" stroke="var(--line)" stroke-width="5"/>
+                <circle class="sched-arc" cx="90" cy="90" r="68" fill="none" stroke="var(--pink)" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="32" transform="rotate(-90 90 90)"/>
+              </svg>
+              <div class="sched-dial-readout">
+                <span class="sched-dial-label">Lần chạy tới</span>
+                <span class="sched-countdown">02:14:38</span>
+                <span class="sched-sub">08:00 &middot; Điểm danh hằng ngày</span>
+              </div>
+            </div>
+            <div class="sched-rows">
+              <div class="sched-row">
+                <div>
+                  <strong>Điểm danh hằng ngày</strong>
+                  <span>08:00 &middot; T2&ndash;T6 &middot; Dừng sau 20&times;</span>
+                </div>
+                <span class="sched-switch" aria-hidden="true"><i></i></span>
+              </div>
+              <div class="sched-row">
+                <div>
+                  <strong>Điền biểu mẫu</strong>
+                  <span>21:30 &middot; Một lần &middot; Dừng sau 5 phút</span>
+                </div>
+                <span class="sched-switch off" aria-hidden="true"><i></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Lịch</p>
+          <h2 class="h2">Bắt đầu đúng giờ, <em>dừng đúng lúc.</em></h2>
+          <p class="lede">Hẹn giờ chạy bất kỳ kịch bản nào, một lần hoặc theo các ngày trong tuần bạn chọn, kèm tuỳ chọn Dừng sau theo số vòng hoặc thời gian.</p>
+          <ul class="points">
+            <li><strong>Minh bạch điều kiện chạy</strong> &mdash; lịch chỉ chạy khi dịch vụ Hỗ trợ tiếp cận đang bật và điện thoại đã mở khoá.</li>
+            <li><strong>Thông báo khi bỏ qua</strong> &mdash; nếu máy đang khoá hoặc dịch vụ tắt, lần chạy sẽ được bỏ qua và ứng dụng báo rõ lý do.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bộ 3 tính năng: Humanize · Thử chạm · Thư viện & Sao lưu -->
+      <div class="trio">
+        <article class="card reveal" id="humanize">
+          <div class="trio-art" aria-hidden="true">
+            <svg width="160" height="58" viewBox="0 0 160 58">
+              <circle cx="44" cy="29" r="18" fill="none" stroke="var(--violet)" stroke-opacity=".35" stroke-dasharray="3 4"/>
+              <circle cx="44" cy="29" r="5" fill="var(--cyan)"/>
+              <path d="M72 29h16" stroke="var(--faint)" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="116" cy="29" r="20" fill="none" stroke="var(--cyan)" stroke-opacity=".45" stroke-dasharray="3 4"/>
+              <circle cx="113" cy="25" r="3" fill="var(--cyan)" opacity=".55"/>
+              <circle cx="121" cy="32" r="3" fill="var(--cyan)" opacity=".7"/>
+              <circle cx="110" cy="34" r="3" fill="var(--pink)" opacity=".7"/>
+              <circle cx="118" cy="24" r="4" fill="var(--cyan)"/>
+            </svg>
+            <div class="seg-mock">
+              <span>Tắt</span>
+              <span>Nhẹ</span>
+              <span class="on">Tự nhiên</span>
+            </div>
+          </div>
+          <h3 class="h3">Humanize</h3>
+          <p>Ba mức Tắt, Nhẹ và Tự nhiên thêm chút thay đổi ngẫu nhiên cho vị trí và thời gian, để nhịp chạm tự nhiên hơn.</p>
+        </article>
+
+        <article class="card reveal" id="tap-test">
+          <div class="trio-art" aria-hidden="true">
+            <span class="tap-metric">7.4/s</span>
+            <span class="tap-sub">Bàn thử 10 giây &middot; kỷ lục trên máy</span>
+          </div>
+          <h3 class="h3">Thử chạm</h3>
+          <p>Xem bạn chạm nhanh tới mức nào. Chạm lên bàn hành tinh để đo số lần chạm mỗi giây và lưu lại kỷ lục ngay trên máy.</p>
+        </article>
+
+        <article class="card reveal" id="library">
+          <div class="trio-art" aria-hidden="true">
+            <span class="file-pill">backup.tapcadence.json</span>
+            <span class="tap-sub">Ghim kịch bản &middot; Xuất &amp; Nhập</span>
+          </div>
+          <h3 class="h3">Thư viện &amp; sao lưu</h3>
+          <p>Lưu kịch bản, tìm kiếm và ghim mục hay dùng để chạy bằng một chạm từ Trang chủ. Xuất tệp sao lưu và nhập sang máy khác mà không ghi đè.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Ảnh màn hình ============ -->
+  <section class="section" id="screens" aria-labelledby="screens-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow centered">Bên trong Tapcadence</p>
+        <h2 id="screens-title" class="h2">Chủ đề Nebula tối và <em>Dawn sáng.</em></h2>
+        <p class="lede">Một bố cục thống nhất, rõ ràng trên cả hai giao diện tối và sáng cùng bảy ngôn ngữ.</p>
+      </div>
+      <div class="shots-grid">
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="../assets/img/shots/01-home.webp" width="540" height="960" loading="lazy" alt="Màn hình Trang chủ Tapcadence giao diện tối Nebula với năm mẫu và kịch bản đã ghim."></div>
+          <figcaption><strong>Trang chủ</strong>Năm mẫu để bắt đầu nhanh</figcaption>
+        </figure>
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="../assets/img/shots/02-editor.webp" width="540" height="960" loading="lazy" alt="Màn hình Trình chỉnh sửa Tapcadence với các bước chạm, vuốt và đường vẽ."></div>
+          <figcaption><strong>Trình chỉnh sửa</strong>Chạm, vuốt và đường vẽ bạn đặt</figcaption>
+        </figure>
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="../assets/img/shots/03-running.webp" width="540" height="960" loading="lazy" alt="Thanh điều khiển nổi và các điểm chạm phát sáng đang chạy trên màn hình khác."></div>
+          <figcaption><strong>Lớp phủ</strong>Bắt đầu, tạm dừng, dừng trên mọi app</figcaption>
+        </figure>
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="../assets/img/shots/04-library.webp" width="540" height="960" loading="lazy" alt="Màn hình Thư viện giao diện sáng Dawn với ô tìm kiếm và kịch bản đã ghim."></div>
+          <figcaption><strong>Thư viện (Dawn)</strong>Lưu, tìm kiếm và ghim kịch bản</figcaption>
+        </figure>
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="../assets/img/shots/05-schedule.webp" width="540" height="960" loading="lazy" alt="Màn hình Lịch hiển thị đồng hồ đếm ngược lần chạy tới và các ngày lặp."></div>
+          <figcaption><strong>Lịch</strong>Chạy kịch bản vào giờ định sẵn</figcaption>
+        </figure>
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="../assets/img/shots/06-tap-test.webp" width="540" height="960" loading="lazy" alt="Màn hình Thử chạm với bàn hành tinh màu cyan và bộ đếm tốc độ chạm."></div>
+          <figcaption><strong>Thử chạm</strong>Xem bạn chạm nhanh tới mức nào</figcaption>
+        </figure>
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="../assets/img/shots/07-settings.webp" width="540" height="960" loading="lazy" alt="Màn hình Cài đặt giao diện sáng Dawn với tuỳ chọn Chủ đề, Lớp phủ và Điều khiển."></div>
+          <figcaption><strong>Cài đặt (Dawn)</strong>Giao diện tối và sáng, 7 ngôn ngữ</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Riêng tư từ gốc ============ -->
+  <section class="section" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="privacy-grid">
+        <div class="shield-stage reveal" data-play-css aria-hidden="true">
+          <svg viewBox="0 0 320 320">
+            <g class="shield-spin-a">
+              <circle cx="160" cy="160" r="144" fill="none" stroke="var(--violet)" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="6 10"/>
+              <circle cx="304" cy="160" r="5" fill="var(--pink)"/>
+            </g>
+            <g class="shield-spin-b">
+              <circle cx="160" cy="160" r="110" fill="none" stroke="var(--cyan)" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="4 8"/>
+              <circle cx="160" cy="50" r="4" fill="var(--cyan)"/>
+            </g>
+            <circle cx="160" cy="160" r="76" fill="var(--glass-2)" stroke="var(--line)" stroke-width="1.5"/>
+            <path d="M160 112l40 16v30c0 28-17 48-40 58-23-10-40-30-40-58v-30l40-16z" fill="none" stroke="var(--cyan)" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M144 162l11 11 22-24" fill="none" stroke="var(--violet)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="reveal">
+          <p class="eyebrow">Riêng tư từ gốc</p>
+          <h2 id="privacy-title" class="h2">Do bạn điều khiển. <em>Dữ liệu nằm trên máy.</em></h2>
+          <p class="lede">Dịch vụ Hỗ trợ tiếp cận chỉ dùng để thực hiện các thao tác chạm, vuốt và đường vẽ bạn đã đặt, hiện nút điều khiển nổi và nghe phím Âm lượng &minus;. Android được cấu hình để không bao giờ cấp nội dung cửa sổ cho ứng dụng.</p>
+          <ul class="counts">
+            <li><b>0</b><span>Tài khoản hay máy chủ lưu kịch bản</span></li>
+            <li><b>0</b><span>Quảng cáo hay mua trong ứng dụng</span></li>
+            <li><b>0</b><span>Nội dung màn hình, tin nhắn hay mật khẩu bị đọc</span></li>
+            <li><b>0</b><span>Kịch bản hay toạ độ chạm gửi ra ngoài</span></li>
+          </ul>
+          <p class="muted">Để giúp sửa lỗi, ứng dụng gửi báo cáo sự cố và thống kê mức sử dụng ẩn danh (Firebase Crashlytics và Analytics), không dùng ID quảng cáo và không bao giờ chứa kịch bản, vị trí chạm hay tên các ứng dụng khác.</p>
+          <p style="margin-bottom:0"><a href="privacy.html">Đọc chính sách quyền riêng tư</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Hỏi đáp ============ -->
+  <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="narrow">
+      <div class="section-head center reveal">
+        <p class="eyebrow centered">Câu hỏi thường gặp</p>
+        <h2 id="faq-title" class="h2">Giải đáp nhanh</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Vì sao Tapcadence cần dịch vụ Hỗ trợ tiếp cận?</summary>
+          <div><p>Chỉ để thực hiện các thao tác chạm, vuốt và đường vẽ bạn đã đặt, hiện nút điều khiển nổi trên các ứng dụng khác và nghe phím Âm lượng &minus; để bạn tạm dừng lần chạy. Trước khi bật, ứng dụng luôn hiện màn hình giải thích và hỏi sự đồng ý của bạn. Dịch vụ không bao giờ đọc hay ghi lại nội dung màn hình.</p></div>
+        </details>
+        <details>
+          <summary>Làm sao để dừng nhanh?</summary>
+          <div><p>Nhấn Âm lượng &minus; để tạm dừng và giữ phím để dừng hẳn (đổi được trong Cài đặt &rsaquo; Phím âm lượng &amp; mặc định), chạm Dừng trong thông báo đang chạy, hoặc chạm nút vuông trên thanh điều khiển nổi.</p></div>
+        </details>
+        <details>
+          <summary>Dịch vụ tự tắt thì xử lý thế nào?</summary>
+          <div><p>Android có thể dừng ứng dụng chạy nền để tiết kiệm pin, và một số điện thoại tắt dịch vụ sau khi cập nhật. Hãy bật lại trong cài đặt Hỗ trợ tiếp cận và cho phép Tapcadence hoạt động nền không bị hạn chế pin.</p></div>
+        </details>
+        <details>
+          <summary>Vì sao lịch không chạy?</summary>
+          <div><p>Lịch chỉ bắt đầu khi dịch vụ Hỗ trợ tiếp cận đang bật và điện thoại đã mở khoá. Nếu bạn cho phép thông báo, Tapcadence sẽ báo cho bạn biết khi một lần chạy theo lịch bị bỏ qua và lý do.</p></div>
+        </details>
+        <details>
+          <summary>Chuyển kịch bản sang điện thoại mới bằng cách nào?</summary>
+          <div><p>Vào Cài đặt &rsaquo; Sao lưu và khôi phục &rsaquo; Xuất để lưu mọi kịch bản và lịch thành tệp <code>.tapcadence.json</code>. Trên máy mới, chọn Nhập để thêm vào mà không thay thế dữ liệu cũ.</p></div>
+        </details>
+        <details>
+          <summary>Thao tác chạm không có tác dụng trong một số ứng dụng?</summary>
+          <div><p>Một số ứng dụng và màn hình bảo mật bỏ qua cử chỉ từ dịch vụ hỗ trợ tiếp cận. Bạn có thể thử tăng thời gian nhấn hoặc kéo dài khoảng chờ giữa các bước.</p></div>
+        </details>
+      </div>
+      <p class="center" style="margin-top:24px"><a href="support.html">Xem thêm trợ giúp, cài đặt pin và liên hệ</a></p>
+    </div>
+  </section>
+
+  <!-- ============ Kết trang ============ -->
+  <section class="section closing" id="closing" aria-labelledby="closing-title">
+    <div class="narrow">
+      <div class="closing-box reveal">
+        <img class="closing-icon" src="../assets/img/app-icon.webp" width="256" height="256" loading="lazy" alt="Biểu tượng Tapcadence: ngón tay chạm vào hành tinh cyan với các vòng sóng tím và sao chổi hồng.">
+        <h2 id="closing-title" class="h2">Tapcadence sắp có mặt <em>trên Google Play.</em></h2>
+        <p class="lede">Miễn phí trên Android với giao diện tối Nebula và sáng Dawn, hỗ trợ 7 ngôn ngữ. Không quảng cáo, không mua trong ứng dụng, không tài khoản.</p>
+        <div class="actions">
+          <span class="btn btn-primary" data-play-css aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+            Sắp có trên Google Play
+          </span>
+          <a class="btn btn-glass" href="support.html">Hỗ trợ &amp; liên hệ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./" aria-label="Tapcadence, trang chủ">
+        <img src="../assets/img/app-icon.svg" width="30" height="30" alt="">
+        <span>Tapcadence</span>
+      </a>
+      <p class="foot-tag">Công cụ tự động hoá thao tác chạm trên Android do bạn điều khiển. Không quảng cáo, không tài khoản.</p>
+    </div>
+    <div>
+      <h2>Tapcadence</h2>
+      <ul>
+        <li><a href="#how">Cách hoạt động</a></li>
+        <li><a href="#features">Tính năng</a></li>
+        <li><a href="#screens">Ảnh màn hình</a></li>
+        <li><a href="#privacy">Riêng tư từ gốc</a></li>
+        <li><a href="../" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Trợ giúp &amp; pháp lý</h2>
+      <ul>
+        <li><a href="privacy.html">Chính sách quyền riêng tư</a></li>
+        <li><a href="terms.html">Điều khoản sử dụng</a></li>
+        <li><a href="support.html">Hỗ trợ</a></li>
+        <li><a href="mailto:luan91.official@gmail.com">luan91.official@gmail.com</a></li>
+      </ul>
+    </div>
+    <p class="fine">Tapcadence dành cho những thao tác chạm lặp đi lặp lại mà bạn vốn phải làm bằng tay. Hãy dùng đúng theo quy định của các ứng dụng bạn dùng cùng. Phông chữ Unbounded, Manrope và JetBrains Mono theo giấy phép SIL OFL 1.1.<br>&copy; 2026 JC Studio.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

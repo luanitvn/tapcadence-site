@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapcadence: Auto Clicker for Android</title>
+<meta name="description" content="Tapcadence is a tap automation tool for Android that you control. Place targets on screen, set the cadence, press play. No ads, no in-app purchases, no account.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#07061a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f4ff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://luanitvn.github.io/tapcadence-site/">
+<link rel="alternate" hreflang="en" href="https://luanitvn.github.io/tapcadence-site/">
+<link rel="alternate" hreflang="vi" href="https://luanitvn.github.io/tapcadence-site/vi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tapcadence">
+<meta property="og:title" content="Tapcadence: Auto Clicker for Android">
+<meta property="og:description" content="Automate the taps, swipes and paths you set up, at the pace you choose. No ads, no account, and your scenarios stay on your phone.">
+<meta property="og:url" content="https://luanitvn.github.io/tapcadence-site/">
+<meta property="og:image" content="https://luanitvn.github.io/tapcadence-site/assets/img/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/unbounded.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true"><canvas></canvas></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Tapcadence home">
+      <img src="assets/img/app-icon.svg" width="32" height="32" alt="">
+      <span>Tapcadence</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="privacy.html">Privacy</a>
+      <a class="keep" href="support.html">Support</a>
+      <a class="lang" href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ Hero ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="reveal">
+          <p class="eyebrow">Android tap automation</p>
+          <h1 id="hero-title" class="display">Tap in <em>rhythm.</em></h1>
+          <p class="lede">Place glowing targets on screen, set the timing and press play. Tapcadence repeats the taps, swipes and paths you set up, at the pace you choose, until you stop it.</p>
+          <div class="actions">
+            <a class="btn btn-primary" data-play-css href="#closing">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+              Coming soon on Google Play
+            </a>
+            <a class="btn btn-glass" href="#how">See how it works</a>
+          </div>
+          <ul class="chips">
+            <li>Free &middot; No ads</li>
+            <li>No account</li>
+            <li>On-device data</li>
+            <li>7 languages</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage reveal" data-play-css aria-hidden="true">
+          <div class="hero-orbit-box">
+            <svg class="hero-orbit-svg" viewBox="0 0 360 360">
+              <circle class="orbit-ring-outer" cx="180" cy="180" r="160"/>
+              <g class="hero-spin-outer">
+                <circle class="orbit-ring-mid" cx="180" cy="180" r="122"/>
+              </g>
+              <g class="hero-spin-mid">
+                <circle class="orbit-ring-inner" cx="180" cy="180" r="82" stroke-dasharray="14 10"/>
+              </g>
+              <g class="hero-comet-arm">
+                <path d="M 110 36 A 160 160 0 0 1 180 20" fill="none" stroke="var(--pink)" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+                <circle cx="180" cy="20" r="9" fill="var(--pink)"/>
+                <circle cx="180" cy="20" r="3.5" fill="var(--planet-hi)"/>
+              </g>
+            </svg>
+            <div class="hero-pill">
+              <span class="status-dot"></span>
+              <span>Running &middot; 500 ms &middot; 20&times;</span>
+            </div>
+            <div class="hero-planet">
+              <span class="hero-planet-num">1</span>
+            </div>
+            <div class="hero-sat sat-2">2</div>
+            <div class="hero-sat sat-3">3</div>
+          </div>
+
+          <div class="hero-dock">
+            <span class="dock-ic active">
+              <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="11" cy="11" rx="9" ry="4.5" transform="rotate(-20 11 11)"/><circle cx="11" cy="11" r="2.8" fill="currentColor"/></svg>
+            </span>
+            <span class="dock-ic">
+              <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="14" height="16" rx="3"/><path d="M8 8h6M8 12h6"/></svg>
+            </span>
+            <span class="dock-sphere">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+            <span class="dock-ic">
+              <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="12" r="7"/><path d="M11 8v4l3 2"/></svg>
+            </span>
+            <span class="dock-ic">
+              <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h14M4 15h14"/><circle cx="8" cy="7" r="2.2"/><circle cx="14" cy="15" r="2.2"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Five Templates Strip ============ -->
+  <section class="templates-band" id="templates" aria-labelledby="templates-title">
+    <div class="wrap">
+      <div class="center">
+        <h2 id="templates-title" class="eyebrow centered" style="margin-bottom:0">Five templates to start fast</h2>
+      </div>
+      <ul class="tmpl-row">
+        <li class="now">
+          <span class="tmpl-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8" stroke-opacity=".45" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
+          </span>
+          <span class="tmpl-name">One point</span>
+          <span class="tmpl-desc">Repeat one tap</span>
+        </li>
+        <li>
+          <span class="tmpl-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 16l6-8 6 6" stroke-opacity=".55" stroke-dasharray="2.5 2.5"/><circle cx="6" cy="16" r="2.5" fill="currentColor"/><circle cx="12" cy="8" r="2.5" fill="currentColor"/><circle cx="18" cy="14" r="2.5" fill="currentColor"/></svg>
+          </span>
+          <span class="tmpl-name">Multi points</span>
+          <span class="tmpl-desc">Taps in order</span>
+        </li>
+        <li>
+          <span class="tmpl-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="12" r="6" stroke-opacity=".35"/><circle cx="15.5" cy="12" r="6" stroke-opacity=".35"/><circle cx="8.5" cy="12" r="2.6" fill="currentColor"/><circle cx="15.5" cy="12" r="2.6" fill="currentColor"/></svg>
+          </span>
+          <span class="tmpl-name">Sync</span>
+          <span class="tmpl-desc">Several points at once</span>
+        </li>
+        <li>
+          <span class="tmpl-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" stroke-opacity=".35"/><circle cx="12" cy="12" r="6" stroke-opacity=".7"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
+          </span>
+          <span class="tmpl-name">Long press</span>
+          <span class="tmpl-desc">Hold and release</span>
+        </li>
+        <li>
+          <span class="tmpl-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 17c3-9 10-9 15-10" stroke-dasharray="3 3"/><circle cx="19" cy="7" r="2.8" fill="var(--pink)" stroke="none"/></svg>
+          </span>
+          <span class="tmpl-name">Draw path</span>
+          <span class="tmpl-desc">Replay a drawn curve</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ How It Works ============ -->
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow centered">How it works</p>
+        <h2 id="how-title" class="h2">Three moves, <em>then it runs on its own.</em></h2>
+        <p class="lede">Start from a template or open the editor. Every target, delay and repeat rule stays under your control.</p>
+      </div>
+      <ol class="steps-grid" data-play-css>
+        <li class="card step-card reveal">
+          <div class="step-visual" aria-hidden="true">
+            <span class="mini-planet">1</span>
+            <span class="mini-planet">2</span>
+            <span class="mini-planet">3</span>
+          </div>
+          <span class="step-num">01</span>
+          <h3 class="h3">Place targets</h3>
+          <p>Drag numbered planets to where your finger would tap, swipe or draw a finger curve.</p>
+        </li>
+        <li class="card step-card reveal">
+          <div class="step-visual" aria-hidden="true">
+            <div class="cadence-chips">
+              <span class="cadence-chip">120 ms</span>
+              <span class="cadence-chip">&times; 20</span>
+              <span class="cadence-chip hi">Natural</span>
+            </div>
+          </div>
+          <span class="step-num">02</span>
+          <h3 class="h3">Set the cadence</h3>
+          <p>Pick press time, delay between steps, how many cycles to run and the Humanize level.</p>
+        </li>
+        <li class="card step-card reveal">
+          <div class="step-visual" aria-hidden="true">
+            <div class="play-orb-wrap">
+              <span class="play-orb-ring"></span>
+              <span class="play-orb">
+                <svg viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></svg>
+              </span>
+            </div>
+            <span class="vol-badge">Volume &minus;</span>
+          </div>
+          <span class="step-num">03</span>
+          <h3 class="h3">Press play</h3>
+          <p>Floating controls stay on top over any app. Press Volume &minus; any time to pause, or hold to stop.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ Signature Moment: Cadence Stage ============ -->
+  <section class="cadence-band" id="cadence" aria-labelledby="cadence-title">
+    <div class="wrap">
+      <div class="cadence-stage reveal">
+        <div class="cadence-top">
+          <div>
+            <p class="eyebrow" style="margin-bottom:6px">Cadence in motion</p>
+            <h2 id="cadence-title" class="h3" style="margin:0">Watch a scenario orbit</h2>
+          </div>
+          <div class="cadence-hud" aria-live="off">
+            <span class="status-dot"></span>
+            <span>Step <strong class="hud-val" data-cadence-step>02</strong></span>
+            <span class="hud-sep">&middot;</span>
+            <span data-cadence-delay>488 ms</span>
+            <span class="hud-sep">&middot;</span>
+            <span>Cycle <strong class="hud-val" data-cadence-cycle>14/20</strong></span>
+            <span class="hud-sep">&middot;</span>
+            <span>Humanize: Natural</span>
+          </div>
+          <button type="button" class="cadence-toggle" aria-pressed="false" data-pause-label="Pause demo" data-play-label="Resume demo">Pause demo</button>
+        </div>
+
+        <div class="cadence-arena" role="img" aria-label="Animated cadence stage showing four numbered tap targets lighting in sequence along an orbit while a pink comet travels between them and the cycle counter advances.">
+          <svg class="cadence-svg" viewBox="0 0 960 460" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <radialGradient id="tcPlanetCore" cx="38%" cy="34%" r="68%">
+                <stop offset="0" stop-color="var(--planet-hi)"/>
+                <stop offset="0.55" stop-color="var(--cyan)"/>
+                <stop offset="1" stop-color="var(--planet-lo)"/>
+              </radialGradient>
+            </defs>
+            <g class="cadence-orbit-spin">
+              <circle class="cadence-orbit" cx="480" cy="230" r="205"/>
+              <circle class="cadence-orbit" cx="480" cy="230" r="145" stroke-dasharray="4 10"/>
+              <circle class="cadence-orbit" cx="480" cy="230" r="88"/>
+            </g>
+            <!-- Smooth closed orbital path linking targets 1 -> 2 -> 3 -> 4 -> 1 -->
+            <path class="cadence-path-bg" d="M 190 275 C 235 125, 365 85, 455 135 C 555 190, 650 95, 760 175 C 835 230, 745 360, 565 345 C 405 332, 155 375, 190 275 Z"/>
+            <polyline class="cadence-trail" points="" fill="none" stroke="var(--pink)" stroke-width="4" stroke-linecap="round" stroke-opacity="0.55"/>
+            <g class="cadence-comet" transform="translate(455 135)">
+              <circle r="13" fill="var(--pink)" fill-opacity="0.24"/>
+              <circle r="6.5" fill="var(--pink)"/>
+              <circle r="2.6" fill="var(--planet-hi)"/>
+            </g>
+
+            <g class="cadence-node" transform="translate(190 275)">
+              <circle class="node-ripple" r="28"/>
+              <circle class="node-ring" r="34"/>
+              <circle class="node-core" r="24"/>
+              <text class="node-num">1</text>
+            </g>
+            <g class="cadence-node active" transform="translate(455 135)">
+              <circle class="node-ripple" r="28"/>
+              <circle class="node-ring" r="34"/>
+              <circle class="node-core" r="24"/>
+              <text class="node-num">2</text>
+            </g>
+            <g class="cadence-node" transform="translate(760 175)">
+              <circle class="node-ripple" r="28"/>
+              <circle class="node-ring" r="34"/>
+              <circle class="node-core" r="24"/>
+              <text class="node-num">3</text>
+            </g>
+            <g class="cadence-node" transform="translate(565 345)">
+              <circle class="node-ripple" r="28"/>
+              <circle class="node-ring" r="34"/>
+              <circle class="node-core" r="24"/>
+              <text class="node-num">4</text>
+            </g>
+          </svg>
+        </div>
+
+        <blockquote class="cadence-quote">
+          <p>Every tap target is a planet. Every cadence, an orbit.</p>
+          <cite>Tapcadence &middot; Normalized coordinates &middot; &ge; 40 ms between gestures</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Features ============ -->
+  <section class="section" id="features" aria-label="Tapcadence features">
+    <div class="wrap">
+      <!-- Feature 1: Editor -->
+      <div class="show" id="editor">
+        <div class="show-visual phone-wrap reveal">
+          <span class="phone-halo" aria-hidden="true"></span>
+          <div class="phone-frame">
+            <img src="assets/img/shots/02-editor.webp" width="540" height="960" loading="lazy" alt="Tapcadence Editor screen showing numbered targets on a screen map, step timing rows, and repeat and Humanize controls.">
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Editor</p>
+          <h2 class="h2">Taps, swipes and paths, <em>step by step.</em></h2>
+          <p class="lede">A scenario is an ordered list of steps. Mix taps, long presses, directional swipes and freehand paths you record with your finger.</p>
+          <ul class="points">
+            <li><strong>Per-step precision</strong> &mdash; set press duration, delay and run mode (in order or all at once) for every step.</li>
+            <li><strong>Proportional positions</strong> &mdash; targets save in normalized screen coordinates so scenarios fit across screen sizes.</li>
+            <li><strong>Flexible repeat rules</strong> &mdash; repeat for a fixed cycle count, a set duration, or until you stop it.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Feature 2: Floating overlay + Volume - -->
+      <div class="show flip" id="overlay">
+        <div class="show-visual reveal">
+          <div class="overlay-mock" role="group" aria-label="Interactive preview of the floating overlay control bar while a scenario is running">
+            <div class="overlay-bar">
+              <span class="status-dot" aria-hidden="true"></span>
+              <div class="overlay-bar-meta">
+                <div class="overlay-bar-row">
+                  <span data-ov-status data-running="Running" data-paused="Paused">Running</span>
+                  <span>&middot;</span>
+                  <span>Cycle <span data-ov-cycle>14/20</span></span>
+                </div>
+                <div class="overlay-bar-sub"><span data-ov-time>01:42</span> left</div>
+                <div class="overlay-progress" aria-hidden="true"><i></i></div>
+              </div>
+              <div class="overlay-btns">
+                <button type="button" class="ov-btn ov-pause" aria-label="Pause or resume overlay preview" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+                </button>
+                <button type="button" class="ov-btn ov-stop" aria-label="Reset overlay preview">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="overlay-canvas" aria-hidden="true">
+              <div class="wire-card wire-1"></div>
+              <div class="wire-card wire-2"></div>
+              <div class="wire-card wire-3"></div>
+              <div class="ov-target t1">1<span class="ov-now-pill">now</span></div>
+              <div class="ov-target t2 active">2<span class="ov-now-pill">now</span></div>
+              <div class="ov-target t3">3<span class="ov-now-pill">now</span></div>
+            </div>
+
+            <div class="vol-strip">
+              <span class="vol-key">Volume &minus;</span>
+              <span>Press to pause &middot; Hold to stop</span>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Floating controls</p>
+          <h2 class="h2">Start, pause and stop <em>over any app.</em></h2>
+          <p class="lede">The compact control bar floats above your screen without taking over. Collapse it to a small pill when you want a clear view.</p>
+          <ul class="points">
+            <li><strong>Instant hardware brake</strong> &mdash; press Volume &minus; to pause and hold it to stop; customize both actions in Settings.</li>
+            <li><strong>Clear status at a glance</strong> &mdash; cyan pulse while running, calm amber when paused, red square to stop immediately.</li>
+            <li><strong>Adjustable targets</strong> &mdash; choose Orbit, Solid or Ring target styles, size and opacity in Settings.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Feature 3: Schedules -->
+      <div class="show" id="schedules">
+        <div class="show-visual reveal">
+          <div class="sched-card" aria-label="Schedule countdown preview">
+            <div class="sched-dial-wrap">
+              <svg class="sched-dial-svg" viewBox="0 0 180 180" aria-hidden="true">
+                <circle cx="90" cy="90" r="78" fill="none" stroke="var(--violet)" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="4 7"/>
+                <circle cx="90" cy="90" r="68" fill="none" stroke="var(--line)" stroke-width="5"/>
+                <circle class="sched-arc" cx="90" cy="90" r="68" fill="none" stroke="var(--pink)" stroke-width="5" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="32" transform="rotate(-90 90 90)"/>
+              </svg>
+              <div class="sched-dial-readout">
+                <span class="sched-dial-label">Next run</span>
+                <span class="sched-countdown">02:14:38</span>
+                <span class="sched-sub">08:00 &middot; Daily check-in</span>
+              </div>
+            </div>
+            <div class="sched-rows">
+              <div class="sched-row">
+                <div>
+                  <strong>Daily check-in</strong>
+                  <span>08:00 &middot; Mon&ndash;Fri &middot; Stop after 20&times;</span>
+                </div>
+                <span class="sched-switch" aria-hidden="true"><i></i></span>
+              </div>
+              <div class="sched-row">
+                <div>
+                  <strong>Form filler</strong>
+                  <span>21:30 &middot; Once &middot; Stop after 5 min</span>
+                </div>
+                <span class="sched-switch off" aria-hidden="true"><i></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="eyebrow">Schedules</p>
+          <h2 class="h2">Start on time, <em>stop on cue.</em></h2>
+          <p class="lede">Schedule any saved scenario to launch once or on the days you pick, with an optional Stop after limit by cycles or duration.</p>
+          <ul class="points">
+            <li><strong>Honest execution</strong> &mdash; a schedule runs only while the Accessibility service is on and the phone is unlocked.</li>
+            <li><strong>Skipped-run notices</strong> &mdash; if the phone is locked or the service is off, the run is skipped and Tapcadence tells you why.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Feature Trio: Humanize · Tap test · Library & Backup -->
+      <div class="trio">
+        <article class="card reveal" id="humanize">
+          <div class="trio-art" aria-hidden="true">
+            <svg width="160" height="58" viewBox="0 0 160 58">
+              <circle cx="44" cy="29" r="18" fill="none" stroke="var(--violet)" stroke-opacity=".35" stroke-dasharray="3 4"/>
+              <circle cx="44" cy="29" r="5" fill="var(--cyan)"/>
+              <path d="M72 29h16" stroke="var(--faint)" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="116" cy="29" r="20" fill="none" stroke="var(--cyan)" stroke-opacity=".45" stroke-dasharray="3 4"/>
+              <circle cx="113" cy="25" r="3" fill="var(--cyan)" opacity=".55"/>
+              <circle cx="121" cy="32" r="3" fill="var(--cyan)" opacity=".7"/>
+              <circle cx="110" cy="34" r="3" fill="var(--pink)" opacity=".7"/>
+              <circle cx="118" cy="24" r="4" fill="var(--cyan)"/>
+            </svg>
+            <div class="seg-mock">
+              <span>Off</span>
+              <span>Light</span>
+              <span class="on">Natural</span>
+            </div>
+          </div>
+          <h3 class="h3">Humanize</h3>
+          <p>Off, Light or Natural adds gentle random variation to tap position and timing, so the rhythm feels more natural.</p>
+        </article>
+
+        <article class="card reveal" id="tap-test">
+          <div class="trio-art" aria-hidden="true">
+            <span class="tap-metric">7.4/s</span>
+            <span class="tap-sub">10 s speed pad &middot; personal record</span>
+          </div>
+          <h3 class="h3">Tap test</h3>
+          <p>Find out how fast you can tap. Tap the planet pad to measure your taps per second and track your own records on device.</p>
+        </article>
+
+        <article class="card reveal" id="library">
+          <div class="trio-art" aria-hidden="true">
+            <span class="file-pill">backup.tapcadence.json</span>
+            <span class="tap-sub">Pin favorites &middot; Export &amp; Import</span>
+          </div>
+          <h3 class="h3">Library &amp; backup</h3>
+          <p>Save scenarios, search and pin favorites for a one-tap run from Home. Export everything to a file you choose; import adds without replacing.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Screenshots Gallery ============ -->
+  <section class="section" id="screens" aria-labelledby="screens-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <p class="eyebrow centered">Inside Tapcadence</p>
+        <h2 id="screens-title" class="h2">Nebula dark and <em>Dawn light.</em></h2>
+        <p class="lede">Every screen shares one clean layout across both themes and seven languages.</p>
+      </div>
+      <div class="shots-grid">
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="assets/img/shots/01-home.webp" width="540" height="960" loading="lazy" alt="Tapcadence Home screen in Nebula dark theme showing five templates and pinned scenarios."></div>
+          <figcaption><strong>Home</strong>Five templates to start fast</figcaption>
+        </figure>
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="assets/img/shots/02-editor.webp" width="540" height="960" loading="lazy" alt="Tapcadence Editor screen showing taps, swipes and paths with timing controls."></div>
+          <figcaption><strong>Editor</strong>Taps, swipes and paths you set up</figcaption>
+        </figure>
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="assets/img/shots/03-running.webp" width="540" height="960" loading="lazy" alt="Tapcadence floating control bar and glowing tap targets running over another screen."></div>
+          <figcaption><strong>Overlay</strong>Start, pause and stop over any app</figcaption>
+        </figure>
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="assets/img/shots/04-library.webp" width="540" height="960" loading="lazy" alt="Tapcadence Library screen in Dawn light theme with search and pinned scenarios."></div>
+          <figcaption><strong>Library (Dawn)</strong>Save, search and pin scenarios</figcaption>
+        </figure>
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="assets/img/shots/05-schedule.webp" width="540" height="960" loading="lazy" alt="Tapcadence Schedules screen showing upcoming run countdown and repeating days."></div>
+          <figcaption><strong>Schedules</strong>Start a scenario at a set time</figcaption>
+        </figure>
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="assets/img/shots/06-tap-test.webp" width="540" height="960" loading="lazy" alt="Tapcadence Tap test screen with glowing cyan planet pad and taps per second counter."></div>
+          <figcaption><strong>Tap test</strong>Find out how fast you can tap</figcaption>
+        </figure>
+        <figure class="shot-item reveal">
+          <div class="shot-frame"><img src="assets/img/shots/07-settings.webp" width="540" height="960" loading="lazy" alt="Tapcadence Settings screen in Dawn light theme showing Appearance, Overlay and Controls."></div>
+          <figcaption><strong>Settings (Dawn)</strong>Dark and light themes, 7 languages</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Privacy First ============ -->
+  <section class="section" id="privacy" aria-labelledby="privacy-title">
+    <div class="wrap">
+      <div class="privacy-grid">
+        <div class="shield-stage reveal" data-play-css aria-hidden="true">
+          <svg viewBox="0 0 320 320">
+            <g class="shield-spin-a">
+              <circle cx="160" cy="160" r="144" fill="none" stroke="var(--violet)" stroke-opacity=".35" stroke-width="1.4" stroke-dasharray="6 10"/>
+              <circle cx="304" cy="160" r="5" fill="var(--pink)"/>
+            </g>
+            <g class="shield-spin-b">
+              <circle cx="160" cy="160" r="110" fill="none" stroke="var(--cyan)" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="4 8"/>
+              <circle cx="160" cy="50" r="4" fill="var(--cyan)"/>
+            </g>
+            <circle cx="160" cy="160" r="76" fill="var(--glass-2)" stroke="var(--line)" stroke-width="1.5"/>
+            <path d="M160 112l40 16v30c0 28-17 48-40 58-23-10-40-30-40-58v-30l40-16z" fill="none" stroke="var(--cyan)" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M144 162l11 11 22-24" fill="none" stroke="var(--violet)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="reveal">
+          <p class="eyebrow">Privacy first</p>
+          <h2 id="privacy-title" class="h2">Built for control. <em>Private by design.</em></h2>
+          <p class="lede">The Accessibility service is used only to perform the taps, swipes and paths you set up, show floating controls and listen for Volume &minus;. It is configured so Android never gives it the content of windows.</p>
+          <ul class="counts">
+            <li><b>0</b><span>Accounts or Tapcadence servers</span></li>
+            <li><b>0</b><span>Ads or in-app purchases</span></li>
+            <li><b>0</b><span>Screen text, messages or passwords read</span></li>
+            <li><b>0</b><span>Scenarios or tap positions sent off phone</span></li>
+          </ul>
+          <p class="muted">To help fix bugs, the app sends anonymous crash reports and automatic usage statistics (Firebase Crashlytics and Analytics) with no advertising ID and never your scenarios, coordinates or other apps&rsquo; names.</p>
+          <p style="margin-bottom:0"><a href="privacy.html">Read the full privacy policy</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="narrow">
+      <div class="section-head center reveal">
+        <p class="eyebrow centered">Questions</p>
+        <h2 id="faq-title" class="h2">Answers before you start</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Why does Tapcadence need the Accessibility service?</summary>
+          <div><p>Only to perform the taps, swipes and paths you set up, to show its floating controls over other apps, and to listen for Volume &minus; so you can pause a run. Before you turn it on, the app explains this and asks for your consent. It never reads or records what is on your screen.</p></div>
+        </details>
+        <details>
+          <summary>How do I stop a run quickly?</summary>
+          <div><p>Press Volume &minus; to pause and hold it to stop (configurable in Settings &rsaquo; Volume key &amp; defaults), tap Stop in the running notification, or tap the square on the floating control bar.</p></div>
+        </details>
+        <details>
+          <summary>What if the service turns off by itself?</summary>
+          <div><p>Android can stop apps in the background to save battery, and some phones turn the service off after an update. Turn it on again in Accessibility settings and allow Tapcadence to run in the background without battery restrictions.</p></div>
+        </details>
+        <details>
+          <summary>Why didn&rsquo;t a schedule run?</summary>
+          <div><p>Schedules start only while the Accessibility service is on and the phone is unlocked. If notifications are allowed, Tapcadence tells you when a scheduled run was skipped and why.</p></div>
+        </details>
+        <details>
+          <summary>How do I move my scenarios to a new phone?</summary>
+          <div><p>Open Settings &rsaquo; Backup &amp; restore &rsaquo; Export to save all scenarios and schedules to a <code>.tapcadence.json</code> file. On the new phone, choose Import to add them without replacing anything.</p></div>
+        </details>
+        <details>
+          <summary>Taps don&rsquo;t register in some apps &mdash; what can I try?</summary>
+          <div><p>Some apps and secure screens ignore gestures from accessibility services. Try a slightly longer press time or a slower interval between steps.</p></div>
+        </details>
+      </div>
+      <p class="center" style="margin-top:24px"><a href="support.html">More help, battery steps and contact</a></p>
+    </div>
+  </section>
+
+  <!-- ============ Closing ============ -->
+  <section class="section closing" id="closing" aria-labelledby="closing-title">
+    <div class="narrow">
+      <div class="closing-box reveal">
+        <img class="closing-icon" src="assets/img/app-icon.webp" width="256" height="256" loading="lazy" alt="Tapcadence app icon: a finger tapping a cyan planet with violet ripples and a pink comet.">
+        <h2 id="closing-title" class="h2">Tapcadence is coming <em>to Google Play.</em></h2>
+        <p class="lede">Free on Android with Nebula dark and Dawn light themes, in 7 languages. No ads, no in-app purchases, no account.</p>
+        <div class="actions">
+          <span class="btn btn-primary" data-play-css aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+            Coming soon on Google Play
+          </span>
+          <a class="btn btn-glass" href="support.html">Support &amp; contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="./" aria-label="Tapcadence home">
+        <img src="assets/img/app-icon.svg" width="30" height="30" alt="">
+        <span>Tapcadence</span>
+      </a>
+      <p class="foot-tag">A tap automation tool for Android that you control. No ads, no account.</p>
+    </div>
+    <div>
+      <h2>Tapcadence</h2>
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#screens">Screenshots</a></li>
+        <li><a href="#privacy">Privacy first</a></li>
+        <li><a href="vi/" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Help &amp; legal</h2>
+      <ul>
+        <li><a href="privacy.html">Privacy policy</a></li>
+        <li><a href="terms.html">Terms of use</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="mailto:luan91.official@gmail.com">luan91.official@gmail.com</a></li>
+      </ul>
+    </div>
+    <p class="fine">Tapcadence is made for repetitive taps you would otherwise do by hand. Use it in line with the rules of the apps you use it with. Typefaces Unbounded, Manrope and JetBrains Mono under SIL OFL 1.1.<br>&copy; 2026 JC Studio.</p>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
