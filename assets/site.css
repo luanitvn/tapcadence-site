@@ -647,11 +647,6 @@ code {
   border: 1px solid var(--line);
   color: var(--fg);
 }
-.cadence-chip.hi {
-  border-color: var(--violet);
-  color: var(--violet);
-  background: var(--glass-2);
-}
 
 .play-orb-wrap { position: relative; display: grid; place-items: center; }
 .play-orb {
@@ -1133,10 +1128,10 @@ code {
 }
 .sched-switch.off i { background: var(--muted); }
 
-/* 3-Card Feature Trio (Humanize, Tap test, Library + Backup) */
+/* Feature cards (Tap test, Library + Backup) */
 .trio {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
   margin-top: clamp(64px, 8vw, 108px);
 }
@@ -1161,24 +1156,6 @@ code {
   padding: 12px;
   position: relative;
   overflow: hidden;
-}
-.seg-mock {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: var(--radius-control);
-  background: var(--glass);
-  border: 1px solid var(--line);
-  font: 600 12px/1 var(--font-sans);
-}
-.seg-mock span {
-  padding: 7px 12px;
-  border-radius: var(--radius-sm);
-  color: var(--muted);
-}
-.seg-mock span.on {
-  background: linear-gradient(135deg, var(--grad-a), var(--grad-b));
-  color: var(--on-accent);
 }
 .tap-metric {
   font: 600 32px/1 var(--font-mono);

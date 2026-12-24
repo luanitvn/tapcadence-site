@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tapcadence: Auto Clicker cho Android</title>
+<title>Tapcadence: Tap Automation cho Android</title>
 <meta name="description" content="Tapcadence là công cụ tự động hoá thao tác chạm trên Android do bạn điều khiển. Đặt các điểm trên màn hình, chọn nhịp rồi bấm chạy. Không quảng cáo, không tài khoản.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#07061a" media="(prefers-color-scheme: dark)">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Tapcadence">
-<meta property="og:title" content="Tapcadence: Auto Clicker cho Android">
+<meta property="og:title" content="Tapcadence: Tap Automation cho Android">
 <meta property="og:description" content="Tự động chạm, vuốt và vẽ đường như bạn đặt, theo nhịp bạn chọn. Không quảng cáo, không tài khoản, kịch bản ở trên điện thoại.">
 <meta property="og:url" content="https://luanitvn.github.io/tapcadence-site/vi/">
 <meta property="og:image" content="https://luanitvn.github.io/tapcadence-site/assets/img/og-cover.jpg">
@@ -190,12 +190,11 @@
             <div class="cadence-chips">
               <span class="cadence-chip">120 ms</span>
               <span class="cadence-chip">&times; 20</span>
-              <span class="cadence-chip hi">Tự nhiên</span>
             </div>
           </div>
           <span class="step-num">02</span>
           <h3 class="h3">Chọn nhịp</h3>
-          <p>Chọn thời gian nhấn, thời gian chờ giữa các bước, số vòng lặp và mức Humanize.</p>
+          <p>Chọn thời gian nhấn, thời gian chờ giữa các bước và số vòng lặp.</p>
         </li>
         <li class="card step-card reveal">
           <div class="step-visual" aria-hidden="true">
@@ -231,8 +230,6 @@
             <span data-cadence-delay>488 ms</span>
             <span class="hud-sep">&middot;</span>
             <span>Vòng <strong class="hud-val" data-cadence-cycle>14/20</strong></span>
-            <span class="hud-sep">&middot;</span>
-            <span>Humanize: Tự nhiên</span>
           </div>
           <button type="button" class="cadence-toggle" aria-pressed="false" data-pause-label="Tạm dừng" data-play-label="Chạy tiếp">Tạm dừng</button>
         </div>
@@ -302,7 +299,7 @@
         <div class="show-visual phone-wrap reveal">
           <span class="phone-halo" aria-hidden="true"></span>
           <div class="phone-frame">
-            <img src="../assets/img/shots/02-editor.webp" width="540" height="960" loading="lazy" alt="Màn hình Trình chỉnh sửa Tapcadence với bản đồ điểm chạm, danh sách bước, lặp lại và Humanize.">
+            <img src="../assets/img/shots/02-editor.webp" width="540" height="960" loading="lazy" alt="Màn hình Trình chỉnh sửa Tapcadence với bản đồ điểm chạm, danh sách bước và lặp lại.">
           </div>
         </div>
         <div class="reveal">
@@ -382,13 +379,13 @@
               <div class="sched-dial-readout">
                 <span class="sched-dial-label">Lần chạy tới</span>
                 <span class="sched-countdown">02:14:38</span>
-                <span class="sched-sub">08:00 &middot; Điểm danh hằng ngày</span>
+                <span class="sched-sub">08:00 &middot; Lặp trình chiếu</span>
               </div>
             </div>
             <div class="sched-rows">
               <div class="sched-row">
                 <div>
-                  <strong>Điểm danh hằng ngày</strong>
+                  <strong>Lặp trình chiếu</strong>
                   <span>08:00 &middot; T2&ndash;T6 &middot; Dừng sau 20&times;</span>
                 </div>
                 <span class="sched-switch" aria-hidden="true"><i></i></span>
@@ -414,30 +411,8 @@
         </div>
       </div>
 
-      <!-- Bộ 3 tính năng: Humanize · Thử chạm · Thư viện & Sao lưu -->
+      <!-- Bộ 2 tính năng: Thử chạm · Thư viện & Sao lưu -->
       <div class="trio">
-        <article class="card reveal" id="humanize">
-          <div class="trio-art" aria-hidden="true">
-            <svg width="160" height="58" viewBox="0 0 160 58">
-              <circle cx="44" cy="29" r="18" fill="none" stroke="var(--violet)" stroke-opacity=".35" stroke-dasharray="3 4"/>
-              <circle cx="44" cy="29" r="5" fill="var(--cyan)"/>
-              <path d="M72 29h16" stroke="var(--faint)" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="116" cy="29" r="20" fill="none" stroke="var(--cyan)" stroke-opacity=".45" stroke-dasharray="3 4"/>
-              <circle cx="113" cy="25" r="3" fill="var(--cyan)" opacity=".55"/>
-              <circle cx="121" cy="32" r="3" fill="var(--cyan)" opacity=".7"/>
-              <circle cx="110" cy="34" r="3" fill="var(--pink)" opacity=".7"/>
-              <circle cx="118" cy="24" r="4" fill="var(--cyan)"/>
-            </svg>
-            <div class="seg-mock">
-              <span>Tắt</span>
-              <span>Nhẹ</span>
-              <span class="on">Tự nhiên</span>
-            </div>
-          </div>
-          <h3 class="h3">Humanize</h3>
-          <p>Ba mức Tắt, Nhẹ và Tự nhiên thêm chút thay đổi ngẫu nhiên cho vị trí và thời gian, để nhịp chạm tự nhiên hơn.</p>
-        </article>
-
         <article class="card reveal" id="tap-test">
           <div class="trio-art" aria-hidden="true">
             <span class="tap-metric">7.4/s</span>

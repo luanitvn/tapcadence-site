@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tapcadence: Auto Clicker for Android</title>
+<title>Tapcadence: Tap Automation for Android</title>
 <meta name="description" content="Tapcadence is a tap automation tool for Android that you control. Place targets on screen, set the cadence, press play. No ads, no in-app purchases, no account.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#07061a" media="(prefers-color-scheme: dark)">
@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="vi" href="https://luanitvn.github.io/tapcadence-site/vi/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tapcadence">
-<meta property="og:title" content="Tapcadence: Auto Clicker for Android">
+<meta property="og:title" content="Tapcadence: Tap Automation for Android">
 <meta property="og:description" content="Automate the taps, swipes and paths you set up, at the pace you choose. No ads, no account, and your scenarios stay on your phone.">
 <meta property="og:url" content="https://luanitvn.github.io/tapcadence-site/">
 <meta property="og:image" content="https://luanitvn.github.io/tapcadence-site/assets/img/og-cover.jpg">
@@ -189,12 +189,11 @@
             <div class="cadence-chips">
               <span class="cadence-chip">120 ms</span>
               <span class="cadence-chip">&times; 20</span>
-              <span class="cadence-chip hi">Natural</span>
             </div>
           </div>
           <span class="step-num">02</span>
           <h3 class="h3">Set the cadence</h3>
-          <p>Pick press time, delay between steps, how many cycles to run and the Humanize level.</p>
+          <p>Pick press time, delay between steps and how many cycles to run.</p>
         </li>
         <li class="card step-card reveal">
           <div class="step-visual" aria-hidden="true">
@@ -230,8 +229,6 @@
             <span data-cadence-delay>488 ms</span>
             <span class="hud-sep">&middot;</span>
             <span>Cycle <strong class="hud-val" data-cadence-cycle>14/20</strong></span>
-            <span class="hud-sep">&middot;</span>
-            <span>Humanize: Natural</span>
           </div>
           <button type="button" class="cadence-toggle" aria-pressed="false" data-pause-label="Pause demo" data-play-label="Resume demo">Pause demo</button>
         </div>
@@ -302,7 +299,7 @@
         <div class="show-visual phone-wrap reveal">
           <span class="phone-halo" aria-hidden="true"></span>
           <div class="phone-frame">
-            <img src="assets/img/shots/02-editor.webp" width="540" height="960" loading="lazy" alt="Tapcadence Editor screen showing numbered targets on a screen map, step timing rows, and repeat and Humanize controls.">
+            <img src="assets/img/shots/02-editor.webp" width="540" height="960" loading="lazy" alt="Tapcadence Editor screen showing numbered targets on a screen map, step timing rows and repeat controls.">
           </div>
         </div>
         <div class="reveal">
@@ -382,13 +379,13 @@
               <div class="sched-dial-readout">
                 <span class="sched-dial-label">Next run</span>
                 <span class="sched-countdown">02:14:38</span>
-                <span class="sched-sub">08:00 &middot; Daily check-in</span>
+                <span class="sched-sub">08:00 &middot; Slideshow loop</span>
               </div>
             </div>
             <div class="sched-rows">
               <div class="sched-row">
                 <div>
-                  <strong>Daily check-in</strong>
+                  <strong>Slideshow loop</strong>
                   <span>08:00 &middot; Mon&ndash;Fri &middot; Stop after 20&times;</span>
                 </div>
                 <span class="sched-switch" aria-hidden="true"><i></i></span>
@@ -414,30 +411,8 @@
         </div>
       </div>
 
-      <!-- Feature Trio: Humanize · Tap test · Library & Backup -->
+      <!-- Feature Duo: Tap test · Library & Backup -->
       <div class="trio">
-        <article class="card reveal" id="humanize">
-          <div class="trio-art" aria-hidden="true">
-            <svg width="160" height="58" viewBox="0 0 160 58">
-              <circle cx="44" cy="29" r="18" fill="none" stroke="var(--violet)" stroke-opacity=".35" stroke-dasharray="3 4"/>
-              <circle cx="44" cy="29" r="5" fill="var(--cyan)"/>
-              <path d="M72 29h16" stroke="var(--faint)" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="116" cy="29" r="20" fill="none" stroke="var(--cyan)" stroke-opacity=".45" stroke-dasharray="3 4"/>
-              <circle cx="113" cy="25" r="3" fill="var(--cyan)" opacity=".55"/>
-              <circle cx="121" cy="32" r="3" fill="var(--cyan)" opacity=".7"/>
-              <circle cx="110" cy="34" r="3" fill="var(--pink)" opacity=".7"/>
-              <circle cx="118" cy="24" r="4" fill="var(--cyan)"/>
-            </svg>
-            <div class="seg-mock">
-              <span>Off</span>
-              <span>Light</span>
-              <span class="on">Natural</span>
-            </div>
-          </div>
-          <h3 class="h3">Humanize</h3>
-          <p>Off, Light or Natural adds gentle random variation to tap position and timing, so the rhythm feels more natural.</p>
-        </article>
-
         <article class="card reveal" id="tap-test">
           <div class="trio-art" aria-hidden="true">
             <span class="tap-metric">7.4/s</span>
